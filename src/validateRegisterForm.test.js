@@ -133,4 +133,49 @@ describe('Function validateRegisterForm:', () => {
     expect(result.code).toBe(500);
     expect(result.message).toBe('Password and email are invalid.');
   });
+
+  it(
+    'should return success for password with exact maximum length' +
+      ' of 16 characters',
+    () => {
+      const result = validateRegisterForm('test@mail.com', 'Password1!abcdef');
+
+      expect(result.code).toBe(200);
+      expect(result.message).toBe('Email and password are valid.');
+    },
+  );
+
+  it('should accept valid email with digits and allowed punctuation', () => {
+    const result = validateRegisterForm(
+      'user1.test+tag!#$%&*-test@mail.com',
+      'P@ssword1!',
+    );
+
+    expect(result.code).toBe(200);
+    expect(result.message).toBe('Email and password are valid.');
+  });
+
+  it('should return error for valid password and email with no TLD', () => {
+    const result = validateRegisterForm('test@com', 'Password1!');
+
+    expect(result.code).toBe(422);
+    expect(result.message).toBe('Email is invalid.');
+  });
+
+  it(
+    'should return error for valid password and email starting' + ' with a dot',
+    () => {
+      const result = validateRegisterForm('.test@mail.com', 'Password1!');
+
+      expect(result.code).toBe(422);
+      expect(result.message).toBe('Email is invalid.');
+    },
+  );
+
+  it('should return error for valid password and email ends with a dot', () => {
+    const result = validateRegisterForm('test@mail.com.', 'Password1!');
+
+    expect(result.code).toBe(422);
+    expect(result.message).toBe('Email is invalid.');
+  });
 });
