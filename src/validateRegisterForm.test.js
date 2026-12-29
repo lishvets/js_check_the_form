@@ -53,7 +53,7 @@ describe('Function validateRegisterForm:', () => {
     'should return error for valid email and password has no' +
       ' special character',
     () => {
-      const result = validateRegisterForm('test@mail.com', 'password1!');
+      const result = validateRegisterForm('test@mail.com', 'Password1');
 
       expect(result.code).toBe(422);
       expect(result.message).toBe('Password is invalid.');
@@ -68,6 +68,17 @@ describe('Function validateRegisterForm:', () => {
 
       expect(result.code).toBe(422);
       expect(result.message).toBe('Password is invalid.');
+    },
+  );
+
+  it(
+    'should return success for password with exact minimum length' +
+      ' of 8 characters',
+    () => {
+      const result = validateRegisterForm('test@mail.com', 'Pass1!ab');
+
+      expect(result.code).toBe(200);
+      expect(result.message).toBe('Email and password are valid.');
     },
   );
 
